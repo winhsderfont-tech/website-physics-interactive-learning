@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics Interactive Learning — Belajar Fisika Jadi Mudah &amp; Menarik</title>
+<meta name="description" content="Website pembelajaran fisika interaktif: materi, video edukasi, simulasi, kalkulator fisika, dan latihan soal.">
+ 
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Stylesheet -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<!-- ===================== PRELOADER ===================== -->
+<div id="preloader">
+  <div class="loader-atom">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <p>Memuat Physics Interactive Learning...</p>
+</div>
+ 
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar">
+  <a href="#" class="brand" data-nav="home">
+    <span class="brand-icon"><i class="fa-solid fa-atom"></i></span>
+    Physics Interactive Learning
+  </a>
+ 
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#" data-nav="home" class="active">Beranda</a></li>
+    <li><a href="#" data-nav="materi">Materi</a></li>
+    <li><a href="#" data-nav="video">Video Edukasi</a></li>
+    <li><a href="#" data-nav="simulasi">Simulasi Interaktif</a></li>
+    <li><a href="#" data-nav="kalkulator">Kalkulator Fisika</a></li>
+    <li><a href="#" data-nav="quiz">Latihan Soal</a></li>
+    <li><a href="#" data-nav="tentang">Tentang</a></li>
+  </ul>
+ 
+  <div class="nav-actions">
+    <div class="search-box" id="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="global-search-input" placeholder="Cari materi fisika...">
+    </div>
+    <button class="icon-btn" id="search-toggle" title="Cari materi"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <button class="icon-btn" id="theme-toggle" title="Ganti tema"><i class="fa-solid fa-moon"></i></button>
+    <button class="nav-toggle" id="nav-toggle"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+ 
+<!-- ===================== FLOATING MENU ===================== -->
+<div class="floating-menu" id="floating-menu">
+  <div class="fmenu-options">
+    <a href="#" data-nav="kalkulator"><i class="fa-solid fa-calculator"></i> Kalkulator</a>
+    <a href="#" data-nav="simulasi"><i class="fa-solid fa-flask"></i> Simulasi</a>
+    <a href="#" data-nav="quiz"><i class="fa-solid fa-pen-to-square"></i> Latihan Soal</a>
+  </div>
+  <button class="fmenu-main" id="fmenu-main"><i class="fa-solid fa-plus"></i></button>
+</div>
+<button id="back-to-top" title="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+ 
+<!-- ===================== VIDEO MODAL ===================== -->
+<div class="video-modal" id="video-modal" style="position:fixed;inset:0;z-index:2000;background:rgba(11,23,64,0.75);display:none;align-items:center;justify-content:center;padding:24px;">
+  <div style="background:var(--bg-card);border-radius:var(--radius-lg);max-width:800px;width:100%;padding:24px;box-shadow:var(--shadow-strong);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 id="video-modal-title" style="font-size:1.05rem;"></h3>
+      <button id="close-video-modal" style="font-size:1.3rem;color:var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="video-modal-frame" id="video-modal-frame"></div>
+  </div>
+</div>
+ 
+<main>
+ 
+<!-- ===================== HOME ===================== -->
+<section class="view active" id="view-home">
+  <div class="hero">
+    <div class="container">
+      <div class="hero-text">
+        <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Platform Belajar Fisika #1 untuk Pelajar</span>
+        <h1>Belajar Fisika Menjadi <span>Mudah, Menarik,</span> dan Interaktif</h1>
+        <p>Physics Interactive Learning menyediakan materi lengkap, video edukasi, simulasi visual, dan kalkulator fisika untuk membantumu memahami konsep fisika dengan cara yang menyenangkan.</p>
+        <div class="hero-btns">
+          <button class="btn btn-light" data-nav="materi"><i class="fa-solid fa-graduation-cap"></i> Mulai Belajar</button>
+          <button class="btn btn-outline" data-nav="materi"><i class="fa-solid fa-book"></i> Lihat Materi</button>
+          <button class="btn btn-outline" data-nav="kalkulator"><i class="fa-solid fa-calculator"></i> Kalkulator Fisika</button>
+        </div>
+        <div class="hero-stats">
+          <div><strong>6+</strong><span>Topik Materi</span></div>
+          <div><strong>8</strong><span>Video Edukasi</span></div>
+          <div><strong>7</strong><span>Kalkulator</span></div>
+          <div><strong>30</strong><span>Soal Latihan</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit-system">
+          <div class="electron-orbit o1 spin-slow"><div class="electron"></div></div>
+          <div class="electron-orbit o2 spin-slow" style="animation-duration:16s;"><div class="electron"></div></div>
+          <div class="electron-orbit o3 spin-slow" style="animation-duration:20s; animation-direction:reverse;"><div class="electron"></div></div>
+          <div class="nucleus pulse-slow"></div>
+        </div>
+        <div class="formula-chip f1 float-anim">F = m·a</div>
+        <div class="formula-chip f2 float-anim" style="animation-delay:1s;">E = ½mv²</div>
+        <div class="formula-chip f3 float-anim" style="animation-delay:2s;">I = V/R</div>
+      </div>
+    </div>
+  </div>
+ 
+  <section class="section">
+    <div class="container">
+      <div class="section-head fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Fitur Unggulan</span>
+        <h2>Semua yang Kamu Butuhkan untuk Menguasai Fisika</h2>
+        <p>Dari teori dasar sampai latihan soal, semua tersedia dalam satu platform interaktif.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card fade-up">
+          <div class="feature-icon"><i class="fa-solid fa-book-open"></i></div>
+          <h3>Materi Lengkap</h3>
+          <p>Penjelasan sederhana, rumus, ilustrasi, contoh soal, dan pembahasan di setiap topik.</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon"><i class="fa-solid fa-circle-play"></i></div>
+          <h3>Video Edukasi</h3>
+          <p>Kumpulan video pembelajaran dari berbagai kategori materi fisika dasar.</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon"><i class="fa-solid fa-flask"></i></div>
+          <h3>Simulasi Interaktif</h3>
+          <p>Coba geser slider dan lihat perubahan gaya, berat, dan arus listrik secara real-time.</p>
+        </div>
+        <div class="feature-card fade-up">
+          <div class="feature-icon"><i class="fa-solid fa-calculator"></i></div>
+          <h3>Kalkulator Fisika</h3>
+          <p>Hitung gaya, berat, arus, energi, tekanan, dan momentum secara instan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+ 
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-chart-simple"></i> Progres Belajar</span>
+        <h2>Pantau Perkembangan Belajarmu</h2>
+        <p>Progres akan bertambah setiap kali kamu membuka materi baru.</p>
+      </div>
+      <div style="max-width:700px;margin:0 auto;" class="fade-up">
+        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="learning-progress-fill" style="width:0%;"></div></div>
+        <p id="learning-progress-text" style="text-align:center;margin-top:14px;color:var(--text-muted);font-size:0.9rem;">0 dari 6 materi dipelajari (0%) • 0 materi difavoritkan</p>
+      </div>
+    </div>
+  </section>
+</section>
+ 
+<!-- ===================== MATERI ===================== -->
+<section class="view" id="view-materi">
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="section-head fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-book"></i> Materi Fisika</span>
+        <h2>Pilih Topik yang Ingin Kamu Pelajari</h2>
+        <p>Setiap materi dilengkapi penjelasan, rumus, ilustrasi, contoh soal, dan pembahasan lengkap.</p>
+      </div>
+ 
+      <div class="toolbar fade-up">
+        <div class="filter-chips">
+          <button class="chip active" data-filter="semua">Semua</button>
+          <button class="chip" data-filter="mekanika">Mekanika</button>
+          <button class="chip" data-filter="listrik">Listrik</button>
+          <button class="chip" data-filter="fluida">Fluida</button>
+        </div>
+        <div class="mini-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="materi-search-input" placeholder="Cari materi...">
+        </div>
+      </div>
+ 
+      <div class="materi-grid" id="materi-grid"></div>
+      <div id="materi-detail-wrap"></div>
+    </div>
+  </section>
+</section>
+ 
+<!-- ===================== VIDEO EDUKASI ===================== -->
+<section class="view" id="view-video">
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="section-head fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-circle-play"></i> Video Edukasi</span>
+        <h2>Tonton &amp; Pahami Fisika Lewat Video</h2>
+        <p>Kumpulan video pembelajaran fisika dari berbagai kategori topik.</p>
+      </div>
+      <div class="toolbar fade-up" style="justify-content:center;">
+        <div class="filter-chips video-filter-chips" style="justify-content:center;">
+          <button class="chip active" data-vfilter="semua">Semua</button>
+          <button class="chip" data-vfilter="Hukum Newton">Hukum Newton</button>
+          <button class="chip" data-vfilter="Gaya">Gaya</button>
+          <button class="chip" data-vfilter="Berat">Berat</button>
+          <button class="chip" data-vfilter="Arus Listrik">Arus Listrik</button>
+          <button class="chip" data-vfilter="Energi">Energi</button>
+          <button class="chip" data-vfilter="Momentum">Momentum</button>
+          <button class="chip" data-vfilter="Tekanan">Tekanan</button>
+          <button class="chip" data-vfilter="Fluida">Fluida</button>
+        </div>
+      </div>
+      <div class="video-grid" id="video-grid"></div>
+    </div>
+  </section>
+</section>
+ 
+<!-- ===================== SIMULASI ===================== -->
+<section class="view" id="view-simulasi">
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="section-head fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-flask"></i> Simulasi Interaktif</span>
+        <h2>Eksperimen Fisika Secara Virtual</h2>
+        <p>Geser slider dan lihat langsung bagaimana besaran fisika saling memengaruhi.</p>
+      </div>
+ 
+      <div class="sim-grid">
+        <!-- Simulasi Gaya -->
+        <div class="sim-card fade-up">
+          <h3><i class="fa-solid fa-arrows-left-right"></i> Simulasi Gaya</h3>
+          <p>Geser massa dan percepatan, lihat objek bergerak sesuai gaya yang dihasilkan.</p>
+          <div class="sim-stage">
+            <div class="sim-ground"></div>
+            <div class="sim-box" id="sim-gaya-box">1kg</div>
+          </div>
+          <div class="sim-control">
+            <label>Massa (kg) <span id="sim-gaya-massa-val">1 kg</span></label>
+            <input type="range" id="sim-gaya-massa" min="1" max="50" value="1" step="1">
+          </div>
+          <div class="sim-control">
+            <label>Percepatan (m/s²) <span id="sim-gaya-percepatan-val">1 m/s²</span></label>
+            <input type="range" id="sim-gaya-percepatan" min="1" max="10" value="1" step="0.5">
+          </div>
+          <div class="result-box"><span>Gaya (F)</span><span id="sim-gaya-hasil">1.0 N</span></div>
+        </div>
+ 
+        <!-- Simulasi Berat -->
+        <div class="sim-card fade-up">
+          <h3><i class="fa-solid fa-weight-hanging"></i> Simulasi Berat</h3>
+          <p>Geser slider massa benda dan lihat perubahan berat secara otomatis.</p>
+          <div class="sim-stage" style="display:flex;align-items:center;justify-content:center;">
+            <div id="sim-berat-box" style="width:56px;height:56px;border-radius:14px;background:var(--gradient-main);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:700;transition:transform 0.3s ease;box-shadow:var(--shadow-soft);">1kg</div>
+          </div>
+          <div class="sim-control">
+            <label>Massa (kg) <span id="sim-berat-massa-val">1 kg</span></label>
+            <input type="range" id="sim-berat-massa" min="1" max="100" value="1" step="1">
+          </div>
+          <div class="result-box"><span>Berat (W)</span><span id="sim-berat-hasil">9.8 N</span></div>
+        </div>
+ 
+        <!-- Simulasi Arus Listrik -->
+        <div class="sim-card fade-up">
+          <h3><i class="fa-solid fa-bolt"></i> Simulasi Arus Listrik</h3>
+          <p>Ubah tegangan dan hambatan, perhatikan nyala lampu berubah sesuai arus.</p>
+          <div class="sim-stage">
+            <div class="sim-bulb" id="sim-arus-bulb"><i class="fa-solid fa-lightbulb"></i></div>
+          </div>
+          <div class="sim-control">
+            <label>Tegangan (V) <span id="sim-arus-tegangan-val">1 V</span></label>
+            <input type="range" id="sim-arus-tegangan" min="1" max="24" value="1" step="1">
+          </div>
+          <div class="sim-control">
+            <label>Hambatan (Ω) <span id="sim-arus-hambatan-val">1 Ω</span></label>
+            <input type="range" id="sim-arus-hambatan" min="1" max="20" value="1" step="1">
+          </div>
+          <div class="result-box"><span>Arus (I)</span><span id="sim-arus-hasil">1.00 A</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+ 
+<!-- ===================== KALKULATOR ===================== -->
+<section class="view" id="view-kalkulator">
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="section-head fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-calculator"></i> Kalkulator Fisika</span>
+        <h2>Hitung Besaran Fisika Secara Instan</h2>
+        <p>Pilih jenis kalkulator, masukkan nilai, dan dapatkan hasilnya langsung.</p>
+      </div>
+ 
+      <div class="calc-tabs fade-up" style="justify-content:center;">
+        <button class="calc-tab active" data-calc="gaya">Gaya</button>
+        <button class="calc-tab" data-calc="berat">Berat</button>
+        <button class="calc-tab" data-calc="arus">Arus Listrik</button>
+        <button class="calc-tab" data-calc="ek">Energi Kinetik</button>
+        <button class="calc-tab" data-calc="ep">Energi Potensial</button>
+        <button class="calc-tab" data-calc="tekanan">Tekanan</button>
+        <button class="calc-tab" data-calc="momentum">Momentum</button>
+      </div>
+ 
+      <!-- Kalkulator Gaya -->
+      <div class="calc-panel active" id="calc-gaya">
+        <div class="calc-box fade-up">
+          <h3>Kalkulator Gaya</h3>
+          <p class="calc-desc">F = m × a</p>
+          <div class="calc-field"><label>Massa (kg)</label><input type="number" id="calc-gaya-massa" placeholder="Contoh: 10"></div>
+          <div class="calc-field"><label>Percepatan (m/s²)</label><input type="number" id="calc-gaya-percepatan" placeholder="Contoh: 5"></div>
+          <button class="btn btn-primary" id="calc-gaya-btn" style="width:100%;justify-content:center;">Hitung Gaya</button>
+          <div class="calc-result" id="calc-gaya-result" style="display:none;"><div class="label">Hasil Gaya (F)</div><div class="value">0 N</div></div>
+        </div>
+      </div>
+ 
+      <!-- Kalkulator Berat -->
+      <div class="calc-panel" id="calc-berat">
+        <div class="calc-box fade-up">
+          <h3>Kalkulator Berat</h3>
+          <p class="calc-desc">W = m × 9.8</p>
+          <div class="calc-field"><label>Massa (kg)</label><input type="number" id="calc-berat-massa" placeholder="Contoh: 50"></div>
+          <button class="btn btn-primary" id="calc-berat-btn" style="width:100%;justify-content:center;">Hitung Berat</button>
+          <div class="calc-result" id="calc-berat-result" style="display:none;"><div class="label">Hasil Berat (W)</div><div class="value">0 N</div></div>
+        </div>
+      </div>
+ 
+      <!-- Kalkulator Arus -->
+      <div class="calc-panel" id="calc-arus">
+        <div class="calc-box fade-up">
+          <h3>Kalkulator Arus Listrik</h3>
+          <p class="calc-desc">I = V / R</p>
+          <div class="calc-field"><label>Tegangan (Volt)</label><input type="number" id="calc-arus-tegangan" placeholder="Contoh: 12"></div>
+          <div class="calc-field"><label>Hambatan (Ohm)</label><input type="number" id="calc-arus-hambatan" placeholder="Contoh: 4"></div>
+          <button class="btn btn-primary" id="calc-arus-btn" style="width:100%;justify-content:center;">Hitung Arus</button>
+          <div class="calc-result" id="calc-arus-result" style="display:none;"><div class="label">Hasil Arus (I)</div><div class="value">0 A</div></div>
+        </div>
+      </div>
+ 
+      <!-- Kalkulator Energi Kinetik -->
+      <div class="calc-panel" id="calc-ek">
+        <div class="calc-box fade-up">
+          <h3>Kalkulator Energi Kinetik</h3>
+          <p class="calc-desc">Ek = ½ × m × v²</p>
+          <div class="calc-field"><label>Massa (kg)</label><input type="number" id="calc-ek-massa" placeholder="Contoh: 2"></div>
+          <div class="calc-field"><label>Kecepatan (m/s)</label><input type="number" id="calc-ek-kecepatan" placeholder="Contoh: 4"></div>
+          <button class="btn btn-primary" id="calc-ek-btn" style="width:100%;justify-content:center;">Hitung Energi Kinetik</button>
+          <div class="calc-result" id="calc-ek-result" style="display:none;"><div class="label">Hasil Energi Kinetik (Ek)</div><div class="value">0 J</div></div>
+        </div>
+      </div>
+ 
+      <!-- Kalkulator Energi Potensial -->
+      <div class="calc-panel" id="calc-ep">
+        <div class="calc-box fade-up">
+          <h3>Kalkulator Energi Potensial</h3>
+          <p class="calc-desc">Ep = m × g × h</p>
+          <div class="calc-field"><label>Massa (kg)</label><input type="number" id="calc-ep-massa" placeholder="Contoh: 3"></div>
+          <div class="calc-field"><label>Ketinggian (m)</label><input type="number" id="calc-ep-tinggi" placeholder="Contoh: 5"></div>
+          <button class="btn btn-primary" id="calc-ep-btn" style="width:100%;justify-content:center;">Hitung Energi Potensial</button>
+          <div class="calc-result" id="calc-ep-result" style="display:none;"><div class="label">Hasil Energi Potensial (Ep)</div><div class="value">0 J</div></div>
+        </div>
+      </div>
+ 
+      <!-- Kalkulator Tekanan -->
+      <div class="calc-panel" id="calc-tekanan">
+        <div class="calc-box fade-up">
+          <h3>Kalkulator Tekanan</h3>
+          <p class="calc-desc">P = F / A</p>
+          <div class="calc-field"><label>Gaya (N)</label><input type="number" id="calc-tekanan-gaya" placeholder="Contoh: 200"></div>
+          <div class="calc-field"><label>Luas Bidang (m²)</label><input type="number" id="calc-tekanan-luas" placeholder="Contoh: 0.5"></div>
+          <button class="btn btn-primary" id="calc-tekanan-btn" style="width:100%;justify-content:center;">Hitung Tekanan</button>
+          <div class="calc-result" id="calc-tekanan-result" style="display:none;"><div class="label">Hasil Tekanan (P)</div><div class="value">0 Pa</div></div>
+        </div>
+      </div>
+ 
+      <!-- Kalkulator Momentum -->
+      <div class="calc-panel" id="calc-momentum">
+        <div class="calc-box fade-up">
+          <h3>Kalkulator Momentum</h3>
+          <p class="calc-desc">p = m × v</p>
+          <div class="calc-field"><label>Massa (kg)</label><input type="number" id="calc-momentum-massa" placeholder="Contoh: 150"></div>
+          <div class="calc-field"><label>Kecepatan (m/s)</label><input type="number" id="calc-momentum-kecepatan" placeholder="Contoh: 20"></div>
+          <button class="btn btn-primary" id="calc-momentum-btn" style="width:100%;justify-content:center;">Hitung Momentum</button>
+          <div class="calc-result" id="calc-momentum-result" style="display:none;"><div class="label">Hasil Momentum (p)</div><div class="value">0 kg·m/s</div></div>
+        </div>
+      </div>
+ 
+    </div>
+  </section>
+</section>
+ 
+<!-- ===================== LATIHAN SOAL / QUIZ ===================== -->
+<section class="view" id="view-quiz">
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="section-head fade-up">
+        <span class="eyebrow"><i class="fa-solid fa-pen-to-square"></i> Latihan Soal</span>
+        <h2>Uji Pemahaman Fisikamu</h2>
+        <p>30 soal pilihan ganda &amp; benar-salah mencakup seluruh materi fisika di website ini.</p>
+      </div>
+ 
+      <div class="quiz-intro fade-up" id="quiz-intro">
+        <div class="quiz-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3>Siap Menguji Kemampuanmu?</h3>
+        <p style="color:var(--text-muted); margin:12px 0 26px;">Kuis terdiri dari 30 soal. Jawab semua soal untuk melihat nilai, pembahasan, dan sertifikat kelulusan.</p>
+        <div style="max-width:320px;margin:0 auto 22px;">
+          <input type="text" id="quiz-name-input" placeholder="Masukkan nama kamu" style="width:100%;padding:12px 16px;border-radius:999px;border:1.5px solid var(--border-soft);background:var(--bg-body);color:var(--text-main);text-align:center;outline:none;">
+        </div>
+        <button class="btn btn-primary" id="start-quiz-btn"><i class="fa-solid fa-play"></i> Mulai Latihan Soal</button>
+      </div>
+ 
+      <div id="quiz-card-wrap" style="display:none;"></div>
+      <div id="quiz-result-wrap"></div>
+    </div>
+  </section>
+</section>
+ 
+<!-- ===================== TENTANG ===================== -->
+<section class="view" id="view-tentang">
+  <section class="section" style="padding-top:150px;">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual fade-up"><i class="fa-solid fa-atom float-anim"></i></div>
+        <div class="about-text fade-up">
+          <span class="eyebrow"><i class="fa-solid fa-circle-info"></i> Tentang Kami</span>
+          <h2>Physics Interactive Learning</h2>
+          <p>Physics Interactive Learning adalah platform belajar fisika daring yang dirancang untuk membantu
+            pelajar memahami konsep-konsep fisika dasar melalui materi yang mudah dipahami, video edukasi,
+            simulasi interaktif, kalkulator fisika, dan latihan soal.</p>
+          <p>Kami percaya bahwa fisika akan terasa lebih mudah jika dipelajari secara visual dan interaktif,
+            bukan hanya dengan menghafal rumus.</p>
+          <ul class="about-list">
+            <li><i class="fa-solid fa-check-circle"></i> Materi disusun sesuai kurikulum sekolah</li>
+            <li><i class="fa-solid fa-check-circle"></i> Simulasi visual untuk memahami konsep secara nyata</li>
+            <li><i class="fa-solid fa-check-circle"></i> Latihan soal dengan pembahasan lengkap</li>
+            <li><i class="fa-solid fa-check-circle"></i> Gratis dan dapat diakses kapan saja</li>
+          </ul>
+        </div>
+      </div>
+ 
+      <div class="team-grid">
+        <div class="team-card fade-up"><div class="team-avatar"><i class="fa-solid fa-user"></i></div><h4>Tim Kurikulum</h4><span>Penyusun Materi</span></div>
+        <div class="team-card fade-up"><div class="team-avatar"><i class="fa-solid fa-code"></i></div><h4>Tim Developer</h4><span>Pengembang Website</span></div>
+        <div class="team-card fade-up"><div class="team-avatar"><i class="fa-solid fa-palette"></i></div><h4>Tim Desain</h4><span>UI / UX Designer</span></div>
+        <div class="team-card fade-up"><div class="team-avatar"><i class="fa-solid fa-headset"></i></div><h4>Tim Support</h4><span>Bantuan Pengguna</span></div>
+      </div>
+    </div>
+  </section>
+</section>
+ 
+</main>
+ 
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><i class="fa-solid fa-atom"></i> Physics Interactive Learning</div>
+        <p style="font-size:0.88rem; max-width:280px;">Platform belajar fisika interaktif dengan materi, video, simulasi, kalkulator, dan latihan soal untuk pelajar.</p>
+        <div class="social-row">
+          <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#" data-nav="materi">Materi</a></li>
+          <li><a href="#" data-nav="video">Video Edukasi</a></li>
+          <li><a href="#" data-nav="simulasi">Simulasi</a></li>
+          <li><a href="#" data-nav="kalkulator">Kalkulator</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Lainnya</h4>
+        <ul>
+          <li><a href="#" data-nav="quiz">Latihan Soal</a></li>
+          <li><a href="#" data-nav="tentang">Tentang Kami</a></li>
+          <li><a href="#" data-nav="home">Beranda</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <ul>
+          <li><i class="fa-solid fa-envelope"></i>&nbsp; halo@physicslearning.id</li>
+          <li><i class="fa-solid fa-phone"></i>&nbsp; +62 812-3456-7890</li>
+          <li><i class="fa-solid fa-location-dot"></i>&nbsp; Indonesia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="current-year"></span> Physics Interactive Learning. Seluruh hak cipta dilindungi.
+    </div>
+  </div>
+</footer>
+ 
+ 
+ 
+<script src="script.js"></script>
+</body>
+</html>
+ 
